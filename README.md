@@ -1,3 +1,86 @@
+# Diabetes Risk Prediction Using Machine Learning and Deep Learning on BRFSS Data
+
+**IST 707 Group Project, Team 2 | Syracuse University | Spring 2026**
+
+Team: Quispe ([@dlqui](https://github.com/dlqui)), Arakkal ([@AkhilHaris111](https://github.com/AkhilHaris111)), Massasi ([@lr-2026](https://github.com/lr-2026))
+
+## What this project is
+
+The project started as an obesity analysis of the BRFSS 2024 survey (see `admin/VISION.md` and the midterm report) and grew into a diabetes risk prediction pipeline. It uses the CDC Behavioral Risk Factor Surveillance System (BRFSS), 2022 to 2024, with about 1.3 million records and 10 to 15 selected demographic, behavioral and health variables. The target is `DIABETE_BIN` (0 = no diabetes, 1 = diabetes or prediabetes). The classes are imbalanced, about 83% to 17%.
+
+The main question: how well can survey data alone predict diabetes risk, and which model handles it best? The full write-up is in [`final/submission.md`](final/submission.md).
+
+## Results at a glance
+
+| Models | ROC-AUC |
+|---|---|
+| Logistic Regression | about 0.77 |
+| Random Forest | about 0.78 |
+| XGBoost | about 0.78 (best of the classical models in the Quispe notebooks) |
+| PyTorch deep neural network | about 0.77 to 0.78 |
+| Arakkal and Massasi modelling notebook: Random Forest / XGBoost base / XGBoost tuned | about 0.87 / 0.90 / 0.87 |
+
+Main findings:
+- Class imbalance strongly affects every model, and recall is higher than precision.
+- XGBoost is the most stable model, and deep learning did not beat it on this tabular data.
+- Tuning XGBoost with Optuna did not meaningfully improve the base model.
+- BRFSS features predict general diabetes risk better than they separate Type 1 from Type 2.
+
+## Repository map
+
+| Folder | What is in it |
+|---|---|
+| `admin/` | Vision, work plan and work log |
+| `proposal/` | Project proposal and rubric |
+| `checkpoint/` | Milestone notebooks, the midterm report, and the data files |
+| `presentation/` | Final presentation (PDF) |
+| `final/` | Final submission, contribution report and rubric |
+
+### Notebook guide (in `checkpoint/`)
+
+Run them in milestone order.
+
+| Notebook | Purpose |
+|---|---|
+| `M1_Quispe`, `M1-Lulu` | Data acquisition, variable mapping, target definition |
+| `M2_Quispe`, `M2-Lulu` | Cleaning, encoding, scaling |
+| `M3_Quispe` | EDA, PCA, correlation, clustering |
+| `Milestone_4_5_18_March` | KNN baseline with PCA features |
+| `Milestone_4_5_March_25` | SMOTE and XGBoost ensemble |
+| `M6_Quispe`, `M6-Lulu` | Modelling milestone 6 |
+| `Milestone7_2_Quispe`, `M7-lulu` | XGBoost with Optuna tuning |
+| `Milestone_8_Quispe` | PyTorch deep learning baseline |
+| `Milestone_9_Quispe`, `_9_2`, `_9_3` | Improved deep learning, then the Optuna-tuned model |
+| `Milestone_10_Quispe` | Type 1 vs Type 2 experiments |
+| `Modelling_2024r` | Combined Arakkal and Massasi modelling notebook |
+
+## Data
+
+- The main modelling dataset is `checkpoint/df_final.parquet`. Cleaned and raw data are in `checkpoint/` and `checkpoint/data_acquisition/`, with codebooks for 2022, 2023 and 2024.
+- Source: CDC BRFSS, https://www.cdc.gov/brfss/index.html
+- Several files are large. Please do not add new data files over 100 MB, and keep new large data out of the repository (use a download script or link).
+
+## Deployed app
+
+The trained deep learning model is served in a separate Streamlit app repository: https://github.com/dlqui/app_risk (it loads `scaler.pkl` and `diabetes_dnn_a.pt`).
+
+## How to run
+
+```bash
+pip install pandas numpy scikit-learn xgboost optuna imbalanced-learn torch pyarrow jupyter
+jupyter notebook checkpoint/
+```
+
+Open the milestone notebooks in order, starting with `M1`.
+
+## Limitations
+
+Severe class imbalance, limited clinical detail in BRFSS, weak feature separability, and SMOTE that does not consistently help. See the final submission for future work (clinical data, focal loss, SHAP/LIME).
+
+---
+
+# Course instructions (original template)
+
 # Overview
 
 Welcome to your group project repository!  Please follow these instructions:
@@ -357,3 +440,4 @@ Team decides to add PCA dimensionality reduction.
 * Commit updates to these documents **at least once a week**. This is a large part of your project grade!
 * Consistency matters more than perfection — aim for accurate, current, and readable updates.
 * Use these documents as living tools, not just grading requirements. If you keep them well-maintained, they will make your work easier and your AI assistance more effective.
+
